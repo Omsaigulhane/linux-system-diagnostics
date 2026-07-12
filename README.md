@@ -1,2 +1,3 @@
 # linux-system-diagnostics
-Python-based Linux system diagnostics and monitoring tool for system health checks, network diagnostics, service monitoring, and log analysis.
+
+Python-based Linux diagnostics and monitoring tool that automates system health checks, network diagnostics, service monitoring, and log analysis for Linux troubleshooting.
