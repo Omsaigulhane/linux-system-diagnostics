@@ -1,13 +1,27 @@
+import os
 import subprocess
 
 
-def get_recent_logs(lines=20):
-    result = subprocess.run(
-        ["journalctl", "-n", str(lines), "--no-pager"],
-        capture_output=True,
-        text=True
-    )
-    return result.stdout.splitlines()
+def running_in_docker():
+    return os.path.exists("/.dockerenv")
+
+
+def get_recent_logs(lines=100):
+
+    if running_in_docker():
+        return []
+
+    try:
+        result = subprocess.run(
+            ["journalctl", "-n", str(lines), "--no-pager"],
+            capture_output=True,
+            text=True
+        )
+
+        return result.stdout.splitlines()
+
+    except Exception:
+        return []
 
 
 def count_authentication_failures(logs):
@@ -15,7 +29,6 @@ def count_authentication_failures(logs):
     keywords = [
         "authentication failure",
         "failed password",
-        "authentication failed",
         "invalid user"
     ]
 
@@ -34,10 +47,9 @@ def count_authentication_failures(logs):
 def count_ssh_failures(logs):
 
     keywords = [
+        "sshd",
         "failed password",
-        "invalid user",
-        "connection closed",
-        "connection refused"
+        "authentication failure"
     ]
 
     count = 0
@@ -45,9 +57,6 @@ def count_ssh_failures(logs):
     for log in logs:
 
         log = log.lower()
-
-        if "ssh" not in log:
-            continue
 
         if any(keyword in log for keyword in keywords):
             count += 1
@@ -58,8 +67,10 @@ def count_ssh_failures(logs):
 def count_service_errors(logs):
 
     keywords = [
-        "failed to start",
-        "timed out"
+        "failed",
+        "error",
+        "inactive",
+        "crashed"
     ]
 
     count = 0
@@ -79,33 +90,44 @@ def count_service_errors(logs):
 
 def count_kernel_errors():
 
-    result = subprocess.run(
-        ["journalctl", "-k", "-n", "100", "--no-pager"],
-        capture_output=True,
-        text=True
-    )
+    if running_in_docker():
+        return "N/A (Docker)"
 
-    keywords = [
-        "kernel panic",
-        "segfault",
-        "i/o error",
-        "hardware error",
-        "bug:"
-    ]
+    try:
 
-    count = 0
+        result = subprocess.run(
+            ["journalctl", "-k", "-n", "100", "--no-pager"],
+            capture_output=True,
+            text=True
+        )
 
-    for log in result.stdout.splitlines():
+        keywords = [
+            "kernel panic",
+            "segfault",
+            "i/o error",
+            "hardware error",
+            "bug:"
+        ]
 
-        log = log.lower()
+        count = 0
 
-        if any(keyword in log for keyword in keywords):
-            count += 1
+        for log in result.stdout.splitlines():
 
-    return count
+            log = log.lower()
+
+            if any(keyword in log for keyword in keywords):
+                count += 1
+
+        return count
+
+    except Exception:
+        return "Unavailable"
 
 
 def get_overall_health(log_health):
+
+    if running_in_docker():
+        return "Not Available (Docker)"
 
     total = (
         log_health["authentication_failures"]
@@ -120,10 +142,22 @@ def get_overall_health(log_health):
     elif total <= 3:
         return "WARNING"
 
-    return "CRITICAL"
+    else:
+        return "CRITICAL"
 
 
 def get_log_health():
+
+    if running_in_docker():
+
+        return {
+            "recent_logs": [],
+            "authentication_failures": "N/A (Docker)",
+            "ssh_failures": "N/A (Docker)",
+            "service_errors": "N/A (Docker)",
+            "kernel_errors": "N/A (Docker)",
+            "overall_health": "Not Available (Docker)"
+        }
 
     logs = get_recent_logs()
 

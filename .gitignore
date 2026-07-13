@@ -1,15 +1,19 @@
 # Python
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
+*.pyd
 
 # Virtual Environment
 venv/
+.env
 
-# Generated Reports
+# Reports
 reports/*.txt
 
 # VS Code
 .vscode/
 
-# Linux
-*.swp
+# OS files
+.DS_Store
+Thumbs.db

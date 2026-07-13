@@ -1,37 +1,45 @@
+import os
 import subprocess
 
 
-def get_service_status(service):
-    result = subprocess.run(
-        ["systemctl", "is-active", service],
-        capture_output=True,
-        text=True
-    )
+def running_in_docker():
+    return os.path.exists("/.dockerenv")
 
-    return result.stdout.strip()
+
+def get_service_status(service):
+
+    if running_in_docker():
+        return "Not Available (Docker Container)"
+
+    try:
+        result = subprocess.run(
+            ["systemctl", "is-active", service],
+            capture_output=True,
+            text=True
+        )
+
+        return result.stdout.strip()
+
+    except Exception:
+        return "Unavailable"
 
 
 def get_ssh_status():
-    """
-    Handles Ubuntu socket activation.
-    """
+    return get_service_status("ssh")
 
-    service = get_service_status("ssh")
-    socket = get_service_status("ssh.socket")
 
-    if service == "active":
-        return "Running"
+def get_cron_status():
+    return get_service_status("cron")
 
-    elif socket == "active":
-        return "Socket Activated"
 
-    return "Stopped"
+def get_docker_status():
+    return get_service_status("docker")
 
 
 def get_service_health():
 
     return {
         "ssh": get_ssh_status(),
-        "cron": get_service_status("cron"),
-        "docker": get_service_status("docker")
+        "cron": get_cron_status(),
+        "docker": get_docker_status()
     }
