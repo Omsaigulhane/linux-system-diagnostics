@@ -1,51 +1,83 @@
 # Linux System Diagnostics & Monitoring Tool
 
-A Python-based Linux diagnostics and monitoring tool that automates system health checks, network diagnostics, service monitoring, and log analysis. The tool collects key system metrics, identifies common issues, and generates a consolidated diagnostic report to assist in Linux troubleshooting.
+A Python-based Linux diagnostics and monitoring tool that automates system health checks, network diagnostics, service monitoring, and log analysis. The project also includes a lightweight Bash monitoring utility and Docker support for portable execution.
 
 ---
 
-## Features
+# Features
 
-### System Health Monitoring
+## System Health Monitoring
+
 - CPU usage monitoring
 - Memory utilization analysis
 - Disk usage monitoring
+- System health status evaluation
 
-### Network Diagnostics
+## Network Diagnostics
+
 - Internet connectivity check
 - DNS resolution verification
 - Default gateway detection
-- Network interface status
-- Listening ports detection
+- Active network interfaces
+- Listening ports
 
-### Service Diagnostics
+## Service Diagnostics
+
 - SSH service status
 - Cron service status
 - Docker service status
+- Failed services detection
 
-### Log Analysis
+## Log Analysis
+
 - Authentication failure detection
 - SSH failure detection
 - Service error detection
 - Kernel error detection
-- Overall system health assessment
+- Overall log health assessment
 
-### Report Generation
-- Well-formatted terminal report
-- Timestamped report saved as a text file
+## Report Generation
+
+- Well formatted terminal report
+- Timestamped report generation
+- Reports saved automatically inside the reports folder
+
+## Bash Monitoring Utility
+
+The project also includes a standalone Bash monitoring script.
+
+The script displays:
+
+- CPU utilization
+- Memory usage
+- Disk usage
+- Top CPU consuming processes
+- Top memory consuming processes
+- Network interfaces
+- Internet connectivity
+- DNS resolution
+- Docker service status
+- Mounted file systems
+- Overall health summary
+
+## Docker Support
+
+The application can be executed inside a lightweight Docker container without requiring Python installation on the host.
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 linux-system-diagnostics/
 │
 ├── main.py
+├── monitor.sh
+├── Dockerfile
+├── .dockerignore
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
-├── .gitignore
 │
 ├── modules/
 │   ├── __init__.py
@@ -62,40 +94,45 @@ linux-system-diagnostics/
 
 ---
 
-## Technologies Used
+# Technologies Used
 
 - Python 3
 - Linux (Ubuntu)
+- Docker
+- Bash
 - psutil
 - subprocess
 - socket
 - systemctl
 - journalctl
-- Git & GitHub
+- Git
+- GitHub
 
 ---
 
-## Installation
+# Installation
 
-### Clone the repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/Omsaigulhane/linux-system-diagnostics.git
 ```
 
-### Navigate to the project
-
 ```bash
 cd linux-system-diagnostics
 ```
 
-### Install dependencies
+---
+
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the application
+---
+
+## Run Python Application
 
 ```bash
 python3 main.py
@@ -103,39 +140,71 @@ python3 main.py
 
 ---
 
-## Sample Output
+# Run Bash Monitoring Tool
 
-```text
+Make the script executable
+
+```bash
+chmod +x monitor.sh
+```
+
+Run
+
+```bash
+./monitor.sh
+```
+
+---
+
+# Run with Docker
+
+## Build Docker Image
+
+```bash
+docker build -t linux-system-diagnostics .
+```
+
+## Run Container
+
+```bash
+docker run --rm linux-system-diagnostics
+```
+
+---
+
+# Sample Output
+
+```
 =======================================================
       LINUX SYSTEM DIAGNOSTICS REPORT
 =======================================================
 
 SYSTEM HEALTH
--------------------------------------------------------
-CPU Usage           : 2.3 %
 
-Memory Usage        : 31.9 %
+CPU Usage           : 2%
 
-Disk Usage          : 33.8 %
+Memory Usage        : 31%
+
+Disk Usage          : 39%
 
 NETWORK
--------------------------------------------------------
+
 Internet            : Reachable
 
 DNS                 : Working
 
-Gateway             : 10.0.2.2
+Gateway             : 172.17.0.1
 
 SERVICE DIAGNOSTICS
--------------------------------------------------------
-SSH                 : Socket Activated
 
-CRON                : active
+SSH                 : Active
 
-DOCKER              : inactive
+CRON                : Active
+
+DOCKER              : Active
 
 LOG SUMMARY
--------------------------------------------------------
+
 Authentication Failures : 0
 
 SSH Failures            : 0
@@ -149,49 +218,58 @@ Overall Health          : HEALTHY
 
 ---
 
-## Screenshots
+# Screenshots
 
-### Terminal Output
+## Terminal Output
 
-![Terminal Output](screenshots/terminal-output.png)
+(Add screenshot here)
 
-### Generated Report
+## Generated Report
 
-![Generated Report](screenshots/report.png)
+(Add screenshot here)
+
+## Docker Execution
+
+(Add Docker execution screenshot here)
 
 ---
 
-## Skills Demonstrated
+# Skills Demonstrated
 
-- Linux System Administration
+- Linux Administration
 - Linux Troubleshooting
 - Python Automation
+- Bash Scripting
+- Docker Containerization
 - System Monitoring
 - Network Diagnostics
 - Service Monitoring
 - Log Analysis
+- Report Generation
 - Modular Software Design
 - Git & GitHub
 
 ---
 
-## Future Improvements
+# Future Improvements
 
-- Configurable health thresholds
+- Docker Compose support
+- Kubernetes deployment
+- Prometheus integration
+- Grafana dashboard
 - Email alerts
-- Scheduled health checks using Cron
-- JSON report export
 - Historical report comparison
-- Multi-server diagnostics
+- JSON report export
+- HTML dashboard
 
 ---
 
-## Why I Built This Project
+# Why I Built This Project
 
-This project was developed to strengthen practical Linux administration and troubleshooting skills by automating common system diagnostic tasks. It focuses on concepts commonly encountered in Site Reliability Engineering (SRE) and Linux system administration, including service monitoring, network diagnostics, log analysis, and report generation.
+This project was developed to strengthen practical Linux administration, troubleshooting, monitoring, and automation skills commonly expected in Site Reliability Engineering (SRE) and Linux System Administration roles. It combines Python automation, Bash scripting, Docker containerization, service monitoring, network diagnostics, and log analysis into a single modular project.
 
 ---
 
-## License
+# License
 
 This project is licensed under the MIT License.
