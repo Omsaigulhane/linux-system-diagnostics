@@ -218,21 +218,6 @@ Overall Health          : HEALTHY
 
 ---
 
-# Screenshots
-
-## Terminal Output
-
-(Add screenshot here)
-
-## Generated Report
-
-(Add screenshot here)
-
-## Docker Execution
-
-(Add Docker execution screenshot here)
-
----
 
 # Skills Demonstrated
 
